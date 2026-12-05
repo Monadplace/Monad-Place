@@ -72,7 +72,7 @@
       }
       if (event.price) copy.append(element("p", event.price));
       if (/^https:\/\//i.test(event.registrationUrl || "")) {
-        const registration = element("a", event.clientHosted ? "View event details and sign up" : "Registration details");
+        const registration = element("a", event.clientHosted ? "View event details and sign up" : "Get tickets on Eventbrite");
         registration.href = event.registrationUrl;
         registrationLinks.set(event.id, registration);
         copy.append(registration);

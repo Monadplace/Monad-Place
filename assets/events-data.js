@@ -61,7 +61,7 @@ window.monadEvents = [
     ],
     visibility: "public",
     featured: true,
-    registrationUrl: null
+    registrationUrl: "https://www.eventbrite.com/e/arizona-creative-mixer-tickets-2005680891538"
   },
   {
     id: "the-resonance-room",
@@ -124,7 +124,7 @@ window.monadEvents = [
     ],
     visibility: "public",
     featured: true,
-    registrationUrl: null
+    registrationUrl: "https://www.eventbrite.com/e/the-resonance-room-tickets-2005681152318"
   },
   {
     "id": "extraordinary-lovers",
