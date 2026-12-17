@@ -31,6 +31,9 @@
     h2{font-size:31px;margin:0 0 8px}
     .intro{color:var(--muted);font-size:13px;margin:0 0 22px}
     .calendar-frame{width:100%;height:570px;border:1px solid var(--line);background:#100f0c}
+    .online-booking{margin-bottom:24px}
+    .booking-frame{display:block;width:100%;height:720px;border:1px solid var(--line);background:#fff}
+    .booking-link{display:inline-flex;align-items:center;min-height:44px;margin:0 0 16px;padding:8px 14px;border:1px solid var(--gold);color:var(--gold)}
     .form-shell{min-height:360px;padding:4px;background:#fff;color:#222}
     .fine-print{margin:16px 0 0;color:var(--muted);font-size:11px}
     .notice{margin-top:24px;padding:15px 17px;border-left:2px solid var(--gold);background:rgba(212,175,55,.07);color:#d2c9b5;font-size:12px}
@@ -48,9 +51,17 @@
   <section class="hero"><div class="wrap">
     <div class="eyebrow">Plan your experience</div>
     <h1>Request a <em>booking.</em></h1>
-    <p>Check the Monad Place confirmed bookings calendar, then send us your preferred date and details. Your request is an inquiry only; your booking is confirmed by the Monad Place team after we review availability and follow up with you.</p>
+    <p>Check availability for the Training &amp; Event Space in SimplyBook.me. For custom event needs, send a booking inquiry below.</p>
   </div></section>
   <main class="wrap">
+    <section class="panel online-booking" aria-labelledby="online-booking-title">
+      <h2 id="online-booking-title">Book the Training &amp; Event Space</h2>
+      <p class="intro">Choose a date and time through MAC6’s SimplyBook.me booking page.</p>
+      <a class="booking-link" href="https://mac6.simplybook.me/v2/book/service/3/">Open booking page</a>
+      <iframe class="booking-frame" src="https://mac6.simplybook.me/v2/book/service/3/"
+        title="SimplyBook.me booking for the MAC6 Training and Event Space"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="payment"></iframe>
+    </section>
     <div class="columns">
       <section class="panel" aria-labelledby="calendar-title">
         <h2 id="calendar-title">Booking calendar</h2>
