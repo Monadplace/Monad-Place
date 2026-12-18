@@ -42,3 +42,14 @@
 .article-hero-artwork img { aspect-ratio: auto; object-fit: contain; background: #100e0b; }
 .article-card h2 a { color: inherit; text-decoration: none; }
 .article-card h2 a:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: .15em; }
+
+/* Preserve small archival source photos without excessive enlargement. */
+.article-card > .article-source-small { object-fit: scale-down; }
+.article-hero-small { background: #15120e; border: 1px solid #61502b; text-align: center; }
+.article-hero-small img { width: 100%; max-width: 285px; margin: clamp(18px, 4vw, 36px) auto 0; border: 0; }
+.article-hero-small figcaption { padding: 12px 16px 20px; }
+.article-hero-small + .article-reading { margin-top: 20px; }
+.article-reading ul { padding-left: 1.4em; margin: 0 0 1.25em; }
+
+/* Keep the group in the Chamber feature photo visible at all widths. */
+.article-featured .article-card-image img { object-fit: contain; background: #15120e; }
