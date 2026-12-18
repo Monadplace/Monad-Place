@@ -53,6 +53,10 @@ jobs:
               raise SystemExit('Expected a valid GitHub Pages base URL')
           base_url = urlunsplit(parts._replace(scheme='https')).rstrip('/')
           routes = {'': 'index.html', 'articles/': 'articles/index.html', 'events/': 'events/index.html'}
+          # Include every public standalone article without exposing the unlisted tenant page.
+          for page in sorted(Path('_site/articles').glob('*/index.html')):
+              relative = page.relative_to('_site').as_posix()
+              routes[relative.removesuffix('index.html')] = relative
           sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
           for slug, route in routes.items():
               page = Path('_site') / route
