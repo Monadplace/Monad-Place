@@ -37,3 +37,8 @@
   .article-hero img { aspect-ratio: 4 / 3; }
   .article-reading { padding-inline: 22px; }
 }
+
+/* Keep event promotional graphics uncropped on standalone articles. */
+.article-hero-artwork img { aspect-ratio: auto; object-fit: contain; background: #100e0b; }
+.article-card h2 a { color: inherit; text-decoration: none; }
+.article-card h2 a:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: .15em; }
