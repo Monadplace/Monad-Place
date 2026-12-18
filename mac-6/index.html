@@ -30,6 +30,7 @@
     .panel{min-width:0;padding:28px;border:1px solid var(--line);background:var(--panel)}
     h2{font-size:31px;margin:0 0 8px}
     .intro{color:var(--muted);font-size:13px;margin:0 0 22px}
+    #room-calendar{display:block;width:100%;min-height:44px;margin:6px 0 12px;padding:8px 12px;background:#100f0c;color:inherit;border:1px solid var(--line);font:inherit}
     .calendar-frame{width:100%;height:570px;border:1px solid var(--line);background:#100f0c}
     .online-booking{margin-bottom:24px}
     .booking-frame{display:block;width:100%;height:720px;border:1px solid var(--line);background:#fff}
@@ -65,8 +66,14 @@
     <div class="columns">
       <section class="panel" aria-labelledby="calendar-title">
         <h2 id="calendar-title">Booking calendar</h2>
-        <p class="intro">Monad Place confirmed bookings · Arizona time</p>
-        <iframe class="calendar-frame"
+        <label for="room-calendar">Room calendar</label>
+        <select id="room-calendar">
+            <option value="c_a51e51cf3fb8387a8aca733863dee57c25f97b413bf3848d3395a719105a4b44%40group.calendar.google.com">Monad Place</option>
+            <option value="c_1fd7a7453a9e85f8ff74fda7b6fcd141d674fbf4907073007aa0715268975153%40group.calendar.google.com">Privacy+</option>
+            <option value="c_c87c25e95a2806f73e139cbd18ad8bfa0a6a347d2ba9d7807fabe7fe96f30dad%40group.calendar.google.com">Growth+</option>
+        </select>
+        <p class="intro">Arizona time · Google sign-in and calendar access required. Use SimplyBook.me above to check bookable times.</p>
+        <iframe id="room-calendar-frame" class="calendar-frame"
           src="https://calendar.google.com/calendar/embed?src=c_a51e51cf3fb8387a8aca733863dee57c25f97b413bf3848d3395a719105a4b44%40group.calendar.google.com&ctz=America%2FPhoenix&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
           title="Monad Place confirmed bookings calendar"
           loading="lazy"
@@ -87,5 +94,16 @@
   </main>
   <footer><div class="wrap">© <span id="year">2026</span> Monad Place · <a href="mailto:contact@monadplace.com">contact@monadplace.com</a></div></footer>
   <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  <script>
+    const roomCalendar = document.getElementById("room-calendar");
+    const roomCalendarFrame = document.getElementById("room-calendar-frame");
+
+    roomCalendar.addEventListener("change", () => {
+      const calendarUrl = new URL(roomCalendarFrame.src);
+      calendarUrl.searchParams.set("src", decodeURIComponent(roomCalendar.value));
+      roomCalendarFrame.title = roomCalendar.selectedOptions[0].textContent + " booking calendar";
+      roomCalendarFrame.src = calendarUrl.href;
+    });
+  </script>
 </body>
 </html>
